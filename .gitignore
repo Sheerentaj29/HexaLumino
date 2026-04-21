@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/lumino.db
+backend/.env
+backend/*.pyc
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env
+.DS_Store
+Thumbs.db
