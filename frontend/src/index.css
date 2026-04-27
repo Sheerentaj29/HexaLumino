@@ -2,36 +2,44 @@
 @import "./styles/global.css";
 
 @theme {
-  /* ── Brand palette ── */
-  --color-brand:      #3C2CDA;
-  --color-cta:        #1D86FF;
-  --color-accent:     #14CBDE;
-  --color-darkblue:   #07125E;
-  --color-navy:       #040D43;
+  /* ── Brand palette (Coursera) ── */
+  --color-brand:      #0056D2;
+  --color-cta:        #00419E;
+  --color-accent:     #E1EFFF;
+  --color-darkblue:   #003E99;
+  --color-navy:       #1F1F1F;
 
   /* ── Surfaces ── */
-  --color-surface:    #F4EFF2;
-  --color-offwhite:   #F8F8F9;
+  --color-surface:    #F5F7FA;
+  --color-offwhite:   #F5F7FA;
   --color-white:      #FFFFFF;
 
   /* ── Highlight ── */
-  --color-honey:      #EA9D00;
-  --color-canary:     #F4CB4E;
+  --color-honey:      #FFD100;
+  --color-canary:     #FFD100;
 
   /* ── Borders ── */
-  --color-border:     #CBD0E5;
-  --color-borderdark: #535983;
+  --color-border:     #D1D7DC;
+  --color-borderdark: #1F1F1F;
 
   /* ── Neutrals ── */
-  --color-silver:     #8088A7;
+  --color-silver:     #757575;
 
   /* ── Semantic ── */
-  --color-danger:     #DA2D2C;
+  --color-danger:     #D93025;
+
+  /* ── App.css Compatibility Mappings ── */
+  --accent:           var(--color-brand);
+  --accent-bg:        var(--color-accent);
+  --accent-border:    var(--color-cta);
+  --border:           var(--color-border);
+  --text-h:           var(--color-navy);
+  --social-bg:        var(--color-surface);
 
   /* ── Typography ── */
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 
   /* ── Shadows ── */
-  --shadow-card: 0 2px 12px 0 rgba(4, 13, 67, 0.08);
-  --shadow-dropdown: 0 8px 24px 0 rgba(4, 13, 67, 0.12);
+  --shadow-card: 0 2px 12px 0 rgba(31, 31, 31, 0.08);
+  --shadow-dropdown: 0 8px 24px 0 rgba(31, 31, 31, 0.12);
 }

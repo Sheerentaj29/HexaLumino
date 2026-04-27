@@ -11,9 +11,9 @@ const sizes = {
 
 const variants = {
   primary:
-    'bg-brand text-white hover:bg-darkblue active:bg-navy focus-visible:ring-brand shadow-sm',
+    'bg-brand text-white hover:bg-cta active:bg-darkblue focus-visible:ring-brand shadow-sm',
   secondary:
-    'bg-cta text-white hover:bg-[#1570d8] active:bg-[#1060c0] focus-visible:ring-cta shadow-sm',
+    'bg-surface text-brand hover:bg-accent active:bg-accent/80 border border-border focus-visible:ring-brand shadow-sm',
   outline:
     'border border-border text-navy bg-white hover:border-brand hover:text-brand active:bg-surface focus-visible:ring-brand',
   social:
@@ -21,7 +21,7 @@ const variants = {
   ghost:
     'text-brand hover:bg-brand/10 active:bg-brand/20 focus-visible:ring-brand',
   danger:
-    'bg-danger text-white hover:bg-[#b82221] active:bg-[#9e1c1b] focus-visible:ring-danger shadow-sm',
+    'bg-danger text-white hover:bg-danger/90 active:bg-danger/80 focus-visible:ring-danger shadow-sm',
 }
 
 const Button = forwardRef(function Button(

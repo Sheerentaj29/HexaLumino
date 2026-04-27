@@ -1,9 +1,9 @@
 const variants = {
   brand:     'bg-brand/10 text-brand border-brand/20',
   cta:       'bg-cta/10 text-cta border-cta/20',
-  accent:    'bg-accent/10 text-[#0fa3b3] border-accent/20',
+  accent:    'bg-accent text-brand border-brand/20',
   honey:     'bg-honey/10 text-honey border-honey/20',
-  canary:    'bg-canary/20 text-[#b07a00] border-canary/40',
+  canary:    'bg-canary/20 text-honey border-canary/40',
   silver:    'bg-silver/10 text-silver border-silver/20',
   danger:    'bg-danger/10 text-danger border-danger/20',
   navy:      'bg-navy/10 text-navy border-navy/20',

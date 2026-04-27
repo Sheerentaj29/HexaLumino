@@ -18,8 +18,8 @@ html {
 body {
   margin: 0;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  color: #040D43;
-  background-color: #F8F8F9;
+  color: var(--color-navy);
+  background-color: var(--color-offwhite);
   line-height: 1.5;
 }
 
@@ -33,6 +33,6 @@ textarea {
 
 /* Focus ring — keyboard nav only */
 :focus-visible {
-  outline: 2px solid #3C2CDA;
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }

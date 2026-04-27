@@ -52,6 +52,13 @@ class UserLogin(BaseModel):
     password: str
 
 
+class GoogleAuthRequest(BaseModel):
+    credential: str | None = None
+    # Keep these for backward compatibility during transition or for fallback mock mode
+    email: EmailStr | None = None
+    full_name: str | None = None
+
+
 # ── forgot-password ───────────────────────────────────────────────────────────
 
 class ForgotPasswordRequest(BaseModel):

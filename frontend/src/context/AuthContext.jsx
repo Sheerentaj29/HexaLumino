@@ -38,8 +38,15 @@ export function AuthProvider({ children }) {
     setUser(null)
   }
 
+  const googleLogin = async (payload) => {
+    const { data } = await api.post('/auth/google', payload)
+    localStorage.setItem('token', data.access_token)
+    setUser(data.user)
+    return data.user
+  }
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, googleLogin, register, logout }}>
       {children}
     </AuthContext.Provider>
   )

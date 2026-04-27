@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import BottomNav from './components/BottomNav'
@@ -31,6 +32,48 @@ import Courses     from './pages/Courses'
 import CourseDetail from './pages/CourseDetail'
 import NotFound    from './pages/NotFound'
 
+function SplashOverlay({ children }) {
+  const [showSplash, setShowSplash] = useState(true)
+  const [fadeOut, setFadeOut] = useState(false)
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => setFadeOut(true), 2000)
+    const hideTimer = setTimeout(() => setShowSplash(false), 2500)
+    return () => {
+      clearTimeout(fadeTimer)
+      clearTimeout(hideTimer)
+    }
+  }, [])
+
+  return (
+    <>
+      {showSplash && (
+        <div
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white transition-opacity duration-500"
+          style={{ opacity: fadeOut ? 0 : 1 }}
+        >
+          <img
+            src="/logo.png"
+            alt="Hexaware Lumino"
+            className="w-56 h-56 object-contain"
+            draggable={false}
+          />
+          <div className="flex gap-2 mt-8">
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                className="w-2.5 h-2.5 rounded-full bg-brand/40 animate-pulse"
+                style={{ animationDelay: `${i * 200}ms` }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+      {children}
+    </>
+  )
+}
+
 function AppShell() {
   return (
     <div className="min-h-screen bg-offwhite">
@@ -44,44 +87,46 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Routes>
-          {/* ── Public auth flows — full screen, no nav ── */}
-          <Route path="/"                   element={<SplashScreen />} />
-          <Route path="/onboarding"         element={<Onboarding />} />
-          <Route path="/lets-you-in"        element={<AuthGateway />} />
-          <Route path="/register"           element={<Register />} />
-          <Route path="/login"              element={<Login />} />
-          <Route path="/forgot-password"    element={<ForgotPassword />} />
-          <Route path="/verify-otp"         element={<VerifyOTP />} />
-          <Route path="/verify-email-otp"   element={<VerifyEmailOTP />} />
-          <Route path="/reset-password"     element={<ResetPassword />} />
-          <Route path="/auth-success"       element={<AuthSuccess />} />
+        <SplashOverlay>
+          <Routes>
+            {/* ── Public auth flows — full screen, no nav ── */}
+            <Route path="/"                   element={<SplashScreen />} />
+            <Route path="/onboarding"         element={<Onboarding />} />
+            <Route path="/lets-you-in"        element={<AuthGateway />} />
+            <Route path="/register"           element={<Register />} />
+            <Route path="/login"              element={<Login />} />
+            <Route path="/forgot-password"    element={<ForgotPassword />} />
+            <Route path="/verify-otp"         element={<VerifyOTP />} />
+            <Route path="/verify-email-otp"   element={<VerifyEmailOTP />} />
+            <Route path="/reset-password"     element={<ResetPassword />} />
+            <Route path="/auth-success"       element={<AuthSuccess />} />
 
-          {/* ── Protected onboarding flows — full screen, no nav ── */}
-          <Route element={<PrivateRoute />}>
-            <Route path="/fill-profile"    element={<FillProfile />} />
-            <Route path="/create-pin"      element={<CreatePin />} />
-            <Route path="/set-fingerprint" element={<SetFingerprint />} />
-            <Route path="/congratulations" element={<Congratulations />} />
-          </Route>
-
-          {/* ── App shell — has BottomNav ── */}
-          <Route element={<AppShell />}>
-            <Route path="/courses"     element={<Courses />} />
-            <Route path="/courses/:id" element={<CourseDetail />} />
-
-            {/* Protected app pages */}
+            {/* ── Protected onboarding flows — full screen, no nav ── */}
             <Route element={<PrivateRoute />}>
-              <Route path="/home"                       element={<Home />} />
-              <Route path="/streaks"                    element={<Streaks />} />
-              <Route path="/my-courses"                 element={<MyCourses />} />
-              <Route path="/my-courses/:id/certificate" element={<Certificate />} />
-              <Route path="/profile"                    element={<Profile />} />
+              <Route path="/fill-profile"    element={<FillProfile />} />
+              <Route path="/create-pin"      element={<CreatePin />} />
+              <Route path="/set-fingerprint" element={<SetFingerprint />} />
+              <Route path="/congratulations" element={<Congratulations />} />
             </Route>
-          </Route>
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+            {/* ── App shell — has BottomNav ── */}
+            <Route element={<AppShell />}>
+              <Route path="/courses"     element={<Courses />} />
+              <Route path="/courses/:id" element={<CourseDetail />} />
+
+              {/* Protected app pages */}
+              <Route element={<PrivateRoute />}>
+                <Route path="/home"                       element={<Home />} />
+                <Route path="/streaks"                    element={<Streaks />} />
+                <Route path="/my-courses"                 element={<MyCourses />} />
+                <Route path="/my-courses/:id/certificate" element={<Certificate />} />
+                <Route path="/profile"                    element={<Profile />} />
+              </Route>
+            </Route>
+
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </SplashOverlay>
       </BrowserRouter>
     </AuthProvider>
   )

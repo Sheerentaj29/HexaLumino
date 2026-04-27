@@ -1,4 +1,6 @@
+import { useGoogleLogin } from '@react-oauth/google'
 import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 import Button from '../../components/ui/Button'
 
 const GoogleIcon = () => (
@@ -18,6 +20,21 @@ const AppleIcon = () => (
 
 export default function AuthGateway() {
   const navigate = useNavigate()
+  const { googleLogin } = useAuth()
+
+  const handleGoogleSuccess = async (tokenResponse) => {
+    try {
+      await googleLogin({ credential: tokenResponse.access_token })
+      navigate('/home')
+    } catch {
+      alert('Google login failed. Please ensure the backend is configured with your Client ID.')
+    }
+  }
+
+  const login = useGoogleLogin({
+    onSuccess: handleGoogleSuccess,
+    onError: () => alert('Google Selection Failed'),
+  })
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-white px-6">
@@ -29,7 +46,10 @@ export default function AuthGateway() {
 
         {/* Social sign-in options */}
         <div className="flex flex-col gap-3 mb-6">
-          <button className="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-xl border border-border bg-white text-navy text-sm font-medium hover:bg-surface hover:border-brand transition-all">
+          <button
+            onClick={() => login()}
+            className="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-xl border border-border bg-white text-navy text-sm font-medium hover:bg-surface hover:border-brand transition-all"
+          >
             <GoogleIcon />
             Continue with Google
           </button>
